@@ -44,6 +44,7 @@ def isolated_db(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     import app.proof_verification as pv
     import app.review_management as rm
     import app.automation_engine as ae
+    import app.main as main_mod
     from app.config import settings
 
     test_db = Database(tmp_path / "test_hotel.db")
@@ -51,7 +52,7 @@ def isolated_db(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     upload_dir.mkdir()
     monkeypatch.setattr(settings, "UPLOAD_DIR", upload_dir)
 
-    for mod in (db_mod, cm, hk, im, inv, mt, pv, rm, ae):
+    for mod in (db_mod, cm, hk, im, inv, mt, pv, rm, ae, main_mod):
         if hasattr(mod, "db"):
             monkeypatch.setattr(mod, "db", test_db)
     yield test_db
